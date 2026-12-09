@@ -62,13 +62,13 @@ public class TripService {
     public String delete(UUID id) {
         Optional<Trip> found = tripRepository.findById(id);
         if (found.isEmpty()) {
-            return "The trip with that does not exist";
+            return "The trip with that id does not exist";
         }
         if (stopReportRepository.existsByTrip(found.get())) {
             return "That trip has stop reports, delete them first";
         }
         tripRepository.deleteById(id);
-        return "Trip delete successfully";
+        return "Trip deleted successfully";
     }
 
     // B2

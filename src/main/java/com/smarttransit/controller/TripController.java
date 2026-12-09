@@ -86,7 +86,7 @@ public class TripController {
         if (message.equals("The trip with that id does not exist")) {
             return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
         }
-        if (message.startsWith("cannot change status")) {
+        if (message.startsWith("Cannot change status...")) {
             return new ResponseEntity<>(message, HttpStatus.BAD_REQUEST);
         }
         return new ResponseEntity<>(message, HttpStatus.OK);

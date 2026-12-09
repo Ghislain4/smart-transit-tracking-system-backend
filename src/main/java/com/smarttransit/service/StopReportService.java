@@ -34,7 +34,7 @@ public class StopReportService {
             return "The trip with that id does not exist";
         }
         if (trip.get().getStatus() != TripStatus.ARRIVED) {
-            return "Stop report are only for Arrived trips";
+            return "Stop reports are only for ARRIVED trips";
         }
         report.setReportedDate(LocalDate.now());
         report.setTrip(trip.get());
@@ -55,6 +55,6 @@ public class StopReportService {
             return "The stop report with that id does not exist";
         }
         stopReportrepository.deleteById(id);
-        return "Stop report delete successefully";
+        return "Stop report deleted successully";
     }
 }
