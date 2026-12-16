@@ -86,13 +86,13 @@ public class TripController {
         return tripService.getBetween(startDate, endDate);
     }
 
-    @PatchMapping("/{id}/status")
+    @PatchMapping("/{id}/status") 
     public ResponseEntity<String> updateStatus(@PathVariable UUID id, @RequestParam TripStatus status) {
         String message = tripService.updateStatus(id, status);
         if (message.equals("The trip with that id does not exist")) {
             return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
         }
-        if (message.startsWith("Cannot change status...")) {
+        if (message.startsWith("Cannot change status")) {
             return new ResponseEntity<>(message, HttpStatus.BAD_REQUEST);
         }
         return new ResponseEntity<>(message, HttpStatus.OK);
