@@ -27,9 +27,15 @@ public class TripController {
     @Autowired
     private TripService tripService;
 
-    @PostMapping("/save")
+        @PostMapping("/save")
     public ResponseEntity<String> save(@RequestBody Trip trip) {
         String message = tripService.save(trip);
+        if (message.equals("Trip date cannot be in the past")) {
+            return new ResponseEntity<>(message, HttpStatus.BAD_REQUEST);
+        }
+        if (message.equals("Driver already has a trip on that date")) {
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
         return new ResponseEntity<>(message, HttpStatus.CREATED);
     }
 
