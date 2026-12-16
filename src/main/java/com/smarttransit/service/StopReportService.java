@@ -16,20 +16,15 @@ import java.util.UUID;
 @Service
 public class StopReportService {
 
-    private final StopReportRepository stopReportRepository;
+    @Autowired
+    private StopReportRepository stopReportRepository;
 
     @Autowired
-    private StopReportRepository stopReportrepository;
+    private TripRepository tripRepository;
 
-    @Autowired
-    private TripRepository triprepository;
-
-    StopReportService(StopReportRepository stopReportRepository) {
-        this.stopReportRepository = stopReportRepository;
-    }
-
+    // E1: a stop report can only be written for an ARRIVED trip
     public String save(UUID tripId, StopReport report) {
-        Optional<Trip> trip = triprepository.findById(tripId);
+        Optional<Trip> trip = tripRepository.findById(tripId);
         if (trip.isEmpty()) {
             return "The trip with that id does not exist";
         }
@@ -38,7 +33,7 @@ public class StopReportService {
         }
         report.setReportedDate(LocalDate.now());
         report.setTrip(trip.get());
-        stopReportrepository.save(report);
+        stopReportRepository.save(report);
         return "Stop report saved successfully";
     }
 
@@ -46,15 +41,17 @@ public class StopReportService {
         return stopReportRepository.findAll();
     }
 
+    // E2
     public List<StopReport> getByCommuter(String cardNumber) {
         return stopReportRepository.findReportsOfCommuter(cardNumber);
     }
 
+    // E3
     public String delete(UUID id) {
         if (!stopReportRepository.existsById(id)) {
             return "The stop report with that id does not exist";
         }
-        stopReportrepository.deleteById(id);
-        return "Stop report deleted successully";
+        stopReportRepository.deleteById(id);
+        return "Stop report deleted successfully";
     }
 }
